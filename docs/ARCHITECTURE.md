@@ -66,7 +66,7 @@ It exposes no behavioral-model intake: the model is produced only by EDAMAME's h
 - The stable deployment identity used by pairing is stored in `~/.edamame_openclaw_agent_instance_id` (written by `setup/agent_identity.sh`; the plugin itself does not read it).
 - Credentials are read from `EDAMAME_MCP_PSK`, `~/.openclaw/edamame-openclaw/state/edamame-mcp.psk`, or `~/.edamame_psk`.
 - `setup/pair.sh` is the workstation pairing path.
-- Lima VM provisioning has moved to [openclaw_security](https://github.com/edamametechnologies/openclaw_security).
+- Lima VM provisioning lives in the internal [self_hosted](https://github.com/edamametechnologies/self_hosted/tree/main/lima/openclaw) repository (`lima/openclaw/`).
 
 ## Design Constraints
 

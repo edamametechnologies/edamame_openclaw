@@ -73,8 +73,8 @@ reachable there (`transcripts_root_accessible=false`), the EDAMAME app's
 AI tab shows the agent as **"not observed on this host"** rather than as
 absent. That is the cue to deploy `edamame_posture` where OpenClaw runs.
 
-Lima VM provisioning has moved to
-[openclaw_security](https://github.com/edamametechnologies/openclaw_security).
+Lima VM provisioning lives in the internal
+[self_hosted](https://github.com/edamametechnologies/self_hosted/tree/main/lima/openclaw) repository (`lima/openclaw/`).
 
 ## Components
 
@@ -174,7 +174,7 @@ The MCP server supports two auth modes, both sent as Bearer tokens:
   edamame-posture mcp-start 3000 "<PSK>"    # or: background-mcp-start
   ```
 
-  For Lima VMs, see [openclaw_security](https://github.com/edamametechnologies/openclaw_security) `setup/provision.sh`.
+  For Lima VMs, see `lima/openclaw/setup/provision.sh` in [self_hosted](https://github.com/edamametechnologies/self_hosted/tree/main/lima/openclaw).
 
 The plugin reads the credential in this order:
 
@@ -202,8 +202,11 @@ persist that ID in `~/.edamame_openclaw_agent_instance_id`.
 
 ## Running in a Lima VM
 
-An example Lima template is provided for running the full EDAMAME + OpenClaw
-stack in an isolated VM.
+An example Lima template runs the full EDAMAME + OpenClaw stack in an
+isolated VM. The template and the provisioner are in `lima/openclaw/setup/` of
+the internal [self_hosted](https://github.com/edamametechnologies/self_hosted/tree/main/lima/openclaw) repository: run the
+commands below from `lima/openclaw/`, with `skill` and `extensions` copied
+from this repository.
 
 ### 1. Create and start the VM
 
@@ -274,10 +277,7 @@ Run triggers with `--agent-type openclaw`.
 |--------|---------|
 | `setup/install.sh` | Portable local install -- bash (plugin + skills into `~/.openclaw/`) |
 | `setup/install.ps1` | Portable local install -- PowerShell for Windows |
-| `setup/provision.sh` | Full VM provisioning (EDAMAME + OpenClaw + skills + MCP) |
 | `setup/pair.sh` | App-mediated pairing for developer workstations (EDAMAME app) |
-| `setup/build_posture.sh` | Build `edamame_posture` natively inside a Lima VM |
-| `setup/lima-example-openclaw.yaml` | Example Lima VM template |
 
 ## Docs
 

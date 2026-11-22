@@ -59,9 +59,9 @@ This ID is used by pairing and provisioning. The plugin no longer pushes behavio
 
 ## Lima / VM Provisioning
 
-Lima VM provisioning scripts have moved to the
-[openclaw_security](https://github.com/edamametechnologies/openclaw_security)
-repository (`setup/provision.sh`, `setup/setup.sh`, `setup/start.sh`).
+Lima VM provisioning scripts live in the internal
+[self_hosted](https://github.com/edamametechnologies/self_hosted/tree/main/lima/openclaw) repository
+(`lima/openclaw/setup/provision.sh`, `setup.sh`, `start.sh`).
 
 ## Health and Verification
 
