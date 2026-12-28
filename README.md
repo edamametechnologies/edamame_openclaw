@@ -1,6 +1,6 @@
 # EDAMAME for OpenClaw
 
-> **ARCHIVED (EDAMAME 1.7.0):** Level-2 agent plugin distribution is retired. Host-side transcript observation is the default monitoring path; prevention is via **nono** / **srt** governance harnesses. The remaining release gate is [edamame_posture fleet monitoring](https://github.com/edamametechnologies/edamame_posture_cli/blob/main/.github/workflows/agent_monitoring_e2e.yml).
+> **RETIRED.** Version 2.4.0 is the last version of this plugin, and this repository is read-only. You do not need the plugin: EDAMAME reads OpenClaw's activity directly on the computer where OpenClaw runs, with nothing to install in OpenClaw. You can uninstall it, or update to 2.4.0 if you keep it: earlier versions report a health warning with EDAMAME 2.4.0. To restrict what an agent can do, use a sandbox such as **nono** or **srt**.
 
 **Runtime behavioral monitoring for [OpenClaw](https://openclaw.ai) agents,
 powered by [EDAMAME Security](https://edamame.tech).**
@@ -15,8 +15,10 @@ powered by [EDAMAME Security](https://edamame.tech).**
 2. EDAMAME's internal divergence engine correlates the model against live
    system telemetry (network sessions, sensitive-file access, process
    lineage, LAN, breaches).
-3. Verdicts (`CLEAN`, `DIVERGENCE`, `NO_MODEL`, `STALE`) are available
-   read-only through `get_divergence_verdict` / `get_divergence_history`.
+3. Verdicts (`CLEAN`, `DIVERGENCE`) are available read-only through
+   `get_divergence_verdict` / `get_divergence_history`. Over MCP `CLEAN`
+   means no divergence reported: a verdict the engine could not grade (no
+   model, a stale model) reads `CLEAN`, and the EDAMAME app tells them apart.
 4. The `edamame-posture` skill exposes posture, remediation, and telemetry
    endpoints as an on-demand MCP facade over the plugin's read-only tools.
 
@@ -36,8 +38,9 @@ forge.
 What this plugin still provides:
 
 - **Read-only tooling** for the agent: posture score, todos, sessions,
-  anomalous / blacklisted sessions, LAN devices, breaches, the current
-  behavioral model, and divergence verdicts.
+  anomalous / blacklisted sessions, LAN devices, breaches, and divergence
+  verdicts (the behavioral model is not served over MCP since EDAMAME
+  2.4.0; the EDAMAME app shows it).
 - **Advisor workflows** (`agentic_process_todos`, `agentic_execute_action`)
   that operate on advisor todos, never on observer findings.
 - **Onboarding**: app-mediated pairing, PSK credential handling, and the

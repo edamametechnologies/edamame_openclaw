@@ -48,6 +48,7 @@ jobs:
           edamame_pin: ${{ secrets.EDAMAME_POSTURE_PIN }}
           edamame_id: ${{ github.run_id }}
           checkout: true
+          persist_credentials: false
           packet_capture: true
           vulnerability_detection: true
           vulnerability_detection_interval: "60"
@@ -58,7 +59,7 @@ jobs:
           EDAMAME_LLM_API_KEY: ${{ secrets.EDAMAME_LLM_API_KEY }}
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
 
@@ -142,7 +143,7 @@ jobs:
     name: Slack alert
     needs: [test]
     if: always() && github.event_name != 'pull_request'
-    uses: edamametechnologies/.github/.github/workflows/slack-notify.yml@main
+    uses: edamametechnologies/.github/.github/workflows/slack-notify.yml@24e8d74517ab68d1b7fc794340da06c92831fe90 # main
     with:
       results: ${{ toJSON(needs) }}
     secrets:

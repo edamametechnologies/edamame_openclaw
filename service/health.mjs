@@ -234,27 +234,20 @@ export async function runHealthcheck(config, options = {}) {
   }
 
   try {
-    const [engineStatus, behavioralModel, verdict] = await Promise.all([
+    // The behavioral model is not read: since EDAMAME 2.4.0 it is served on
+    // the operator plane only (the EDAMAME app shows its status).
+    const [engineStatus] = await Promise.all([
       callTool("get_divergence_engine_status", {}, config),
-      callTool("get_behavioral_model", {}, config),
       callTool("get_divergence_verdict", {}, config),
     ]);
 
     addCheck("mcp.endpoint", true, config.endpoint);
-
-    const hasBehavioralModel =
-      !!behavioralModel &&
-      !(
-        Object.prototype.hasOwnProperty.call(behavioralModel, "model") &&
-        behavioralModel.model === null
-      );
 
     addCheck(
       "divergence.engine",
       engineStatus?.running === true,
       engineStatus,
     );
-    addCheck("behavioral.model", hasBehavioralModel, behavioralModel);
   } catch (error) {
     const failure = classifyError(error?.message || error);
     addCheck("mcp.endpoint", false, {

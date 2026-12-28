@@ -21,7 +21,6 @@ const EXPECTED_TOOL_NAMES = [
     "add_pwned_email",
     "get_pwned_emails",
     "get_score",
-    "get_behavioral_model",
     "advisor_get_action_history",
     "agentic_process_todos",
     "agentic_get_workflow_status",
@@ -32,6 +31,8 @@ const EXPECTED_TOOL_NAMES = [
 ]
 
 const OPERATOR_ONLY_TOOL_NAMES = [
+    // Off EDAMAME's MCP plane since 2.4.0 (operator plane only).
+    "get_behavioral_model",
     "remove_pwned_email",
     "set_lan_auto_scan",
     "advisor_undo_action",

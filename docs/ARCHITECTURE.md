@@ -54,7 +54,7 @@ operator-only on the EDAMAME side (the MCP observer-independence policy).
 
 The OpenClaw plugin exposes a broader EDAMAME surface than the workstation bridges. It includes:
 
-- read-only telemetry and posture tools such as `get_sessions`, `get_score`, `get_behavioral_model`, `get_divergence_verdict`, and `advisor_get_todos`
+- read-only telemetry and posture tools such as `get_sessions`, `get_score`, `get_divergence_verdict`, and `advisor_get_todos` (the behavioral model is not served over MCP since EDAMAME 2.4.0)
 - advisor workflow tools (`agentic_process_todos`, `agentic_get_workflow_status`, `agentic_execute_action`) and `add_pwned_email`
 - `send_alert` for human escalation through OpenClaw messaging channels
 - OpenClaw-specific helper logic for session filtering and payload trimming

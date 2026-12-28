@@ -37,7 +37,6 @@ Agent sessions (~/.openclaw/sessions)     EDAMAME Posture daemon
                                               |
                                               v
                                   get_divergence_verdict
-                                  get_behavioral_model
                                       (MCP read)
 
 +-----------------------------------------------------------+

@@ -767,18 +767,9 @@ export default function register(api: any) {
         },
     })
 
-    // Behavioral model read-back. The model itself is produced by EDAMAME's
-    // host-side transcript observer; this plugin never pushes one.
-    api.registerTool({
-        name: "get_behavioral_model",
-        description:
-            "EDAMAME MCP: fetch the current behavioral model used by the divergence engine. Read-only.",
-        parameters: { type: "object", additionalProperties: false, properties: {} },
-        async execute(_id: string, _params: Record<string, never>) {
-            const { text, isError } = await _callEdamameToolSafe("get_behavioral_model", {})
-            return isError ? _asError(text) : _asText(text)
-        },
-    })
+    // No behavioral-model read: since EDAMAME 2.4.0 the model (produced by
+    // EDAMAME's host-side transcript observer) is served on the operator plane
+    // only, and the EDAMAME app shows its status.
 
     api.registerTool({
         name: "advisor_get_action_history",
@@ -848,7 +839,7 @@ export default function register(api: any) {
     api.registerTool({
         name: "get_divergence_verdict",
         description:
-            "EDAMAME MCP: get the latest divergence detection verdict (CLEAN/DIVERGENCE/NO_MODEL/STALE). Read-only.",
+            "EDAMAME MCP: get the latest divergence detection verdict (CLEAN or DIVERGENCE; CLEAN means no divergence reported, not that the engine could grade). Read-only.",
         parameters: { type: "object", additionalProperties: false, properties: {} },
         async execute(_id: string, _params: Record<string, never>) {
             const { text, isError } = await _callEdamameToolSafe("get_divergence_verdict", {})
